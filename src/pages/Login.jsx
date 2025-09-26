@@ -5,25 +5,63 @@ export default function LoginPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState(null);
+  const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
 
-  const handleLogin = (e) => {
+  const handleLogin = async (e) => {
     e.preventDefault();
     setError(null);
+    setLoading(true);
 
-    const users = JSON.parse(localStorage.getItem("users")) || [];
-    const user = users.find((u) => u.email === email && u.password === password);
+    try {
+      // First try patient login
+      let response = await fetch("http://localhost:5000/api/v1/patient/signin", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ email, password }),
+      });
 
-    if (!user) {
-      setError("Invalid email or password ❌");
-      return;
-    }
+      let data = await response.json();
 
-    // Redirect based on user's role
-    if (user.role === "patient") {
-      navigate("/patient-dashboard");
-    } else if (user.role === "hospital_staff") {
-      navigate("/hospital-board");
+      if (response.ok && data.token) {
+        // Patient login successful
+        localStorage.setItem("patientToken", data.token);
+        localStorage.setItem("userRole", "patient");
+        localStorage.setItem("userEmail", email);
+        navigate("/patient-dashboard");
+        return;
+      }
+
+      // Try hospital login if patient login failed
+      response = await fetch("http://localhost:5000/api/v1/hospital/signin", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ email, password }),
+      });
+
+      data = await response.json();
+
+      if (response.ok && data.token) {
+        // Hospital login successful
+        localStorage.setItem("hospitalToken", data.token);
+        localStorage.setItem("userRole", "hospital");
+        localStorage.setItem("userEmail", email);
+        navigate("/hospital-board");
+        return;
+      }
+
+      // Both logins failed
+      setError(data.error || "Invalid email or password ❌");
+      
+    } catch (err) {
+      console.error("Login error:", err);
+      setError("Network error occurred. Please try again.");
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -67,9 +105,10 @@ export default function LoginPage() {
 
           <button
             type="submit"
-            className="w-full px-8 py-4 rounded-lg bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-semibold shadow-md hover:shadow-lg hover:scale-[1.02] transition transform"
+            disabled={loading}
+            className="w-full px-8 py-4 rounded-lg bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-semibold shadow-md hover:shadow-lg hover:scale-[1.02] transition transform disabled:opacity-50 disabled:cursor-not-allowed"
           >
-            Login
+            {loading ? "Signing In..." : "Login"}
           </button>
         </form>
       </div>

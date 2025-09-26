@@ -3,8 +3,8 @@ const express = require("express");
 const mongoose = require("mongoose");
 const cors = require("cors");
 
-const { hospitalRouter } = require("../backend/routes/hospital");
-const { patientRouter } = require("../backend/routes/patient");
+const { hospitalRouter } = require("./routes/hospital");
+const { patientRouter } = require("./routes/patient");
 
 const app = express();
 
@@ -13,8 +13,8 @@ app.use(cors());
 app.use(express.json()); 
 
 
-app.use("/api/hospital", hospitalRouter);
-app.use("/api/patient", patientRouter);
+app.use("/api/v1/hospital", hospitalRouter);
+app.use("/api/v1/patient", patientRouter);
 
 
 async function main() {
