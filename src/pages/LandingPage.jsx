@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 // Note: Particles imports are no longer needed, so they are commented out.
 // import { loadFull } from "tsparticles";
 // import Particles from "react-tsparticles";
-import heroImage from "../assets/mediledger.png";
+import heroImage from "../assets/landingpage.png";
 
 export default function LandingPage() {
   const navigate = useNavigate();

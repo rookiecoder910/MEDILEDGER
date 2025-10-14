@@ -141,30 +141,46 @@ section:not(.hero-section) {
   }
 }
 
-/* Base style for the animated chain elements */
+/* Base style for the animated chain elements - Medical themed */
 .chain-element {
   position: absolute;
-  width: 25px; /* Smaller for a chain link look */
-  height: 25px;
-  background-color: #00ffff; /* Your preferred color */
-  border-radius: 4px; /* Slightly rounded squares */
+  width: 30px;
+  height: 30px;
   transform-origin: center center;
-  animation: diagonal-move 20s linear infinite; /* 20s duration, linear, infinite loop */
-  z-index: -1; /* Placed behind the main content */
-  box-shadow: 0 0 5px #00ffff; /* subtle glow */
+  animation: diagonal-move 20s linear infinite;
+  z-index: -1;
+  opacity: 0.7;
 }
 
-/* Use a pseudo-element to create a connecting line */
+/* Medical Cross Symbol */
 .chain-element::before {
-  content: '';
+  content: '+';
   position: absolute;
-  width: 150px; /* Length of the connecting line */
-  height: 2px;
-  background-color: #00ffff;
-  transform: rotate(-45deg); /* Match the diagonal angle */
-  top: calc(50% - 1px);
-  left: -75px; /* Position the line to connect to the next block */
-  opacity: 0.5;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 28px;
+  font-weight: bold;
+  color: #00ffff;
+  text-shadow: 0 0 10px #00ffff, 0 0 20px #00ffff;
+}
+
+/* Pill shape for alternate elements */
+.chain-element:nth-child(even)::before {
+  content: '';
+  width: 24px;
+  height: 12px;
+  background: linear-gradient(90deg, #00ffff 50%, #0088ff 50%);
+  border-radius: 12px;
+  box-shadow: 0 0 8px #00ffff;
+}
+
+/* Heart pulse for some elements */
+.chain-element:nth-child(3n)::before {
+  content: '♥';
+  font-size: 24px;
+  color: #ff4444;
+  text-shadow: 0 0 10px #ff4444;
 }
 
 /* Stagger the animations with a negative delay to avoid the blank screen */
